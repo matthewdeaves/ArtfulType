@@ -6,7 +6,7 @@ A distraction-free Markdown editor for classic 68k Macintoshes — System 6 & 7,
 
 ![ArtfulType in windowed mode under Mini vMac, with a title bar showing START_HERE.md, a close box, scroll bar and grow box](screenshot-windowed.png)
 
-> **A fork of [ActionRetro/ArtfulType](https://github.com/ActionRetro/ArtfulType)** by Action Retro (Sean Malseed). Same app, same spirit — this fork adds rendered strikethrough and highlight, nested styles, block Markdown, printing, a host-tested core under CI, and bootable disk images built on Linux with no Mac (see [Under the hood](#under-the-hood)). Upstream already ran on System 6 and 7; the new features here keep working on both. The *ArtfulType* name, icon, and artwork remain © Sean Malseed and are **not** covered by the code's GPLv3 — see [ASSETS_LICENSE](ASSETS_LICENSE).
+> **A fork of [ActionRetro/ArtfulType](https://github.com/ActionRetro/ArtfulType)** by Action Retro (Sean Malseed). Same app, same spirit, and it runs on System 6 and 7 as it always did. This fork adds rendered strikethrough and highlight, nested styles, block Markdown, printing, windowed mode, a host-tested core under CI, and bootable disk images built on Linux with no Mac (see [Under the hood](#under-the-hood)). The *ArtfulType* name, icon, and artwork remain © Sean Malseed and are **not** covered by the code's GPLv3 — see [ASSETS_LICENSE](ASSETS_LICENSE).
 
 Video overview: [Artful Type demo](https://youtu.be/HEheu_r9UGw)
 
@@ -25,7 +25,7 @@ One document, two views toggled from the View menu — **Writer** (Markdown rend
 - **Clean imports** — opening a file written on a modern machine folds its UTF-8 smart quotes, dashes and line endings to Mac equivalents ★
 - **`@today` / `@time`** — type either and it expands to the current date/time ★
 - Cut/Copy/Paste with Markdown preserved, 15 levels of Undo/Redo, and Home/End/Page-key scrolling
-- A well-behaved classic app — Apple-menu About and desk accessories, MultiFinder-friendly, preferences in the System Folder
+- **A well-behaved classic app** — About moved from the Help menu to the Apple menu, with the installed desk accessories listed there and hosted properly, and MultiFinder suspend/resume handled ★
 
 ★ = new in this fork.
 
@@ -35,7 +35,7 @@ The ★-marked features above (printing included) are new in this fork; beneath 
 
 - **A pure, testable core.** The Markdown strip / emit / detect / paginate logic lives in `mdcore` — Toolbox-free C, run under a host unit-test harness and gated by **CI** (host tests, `cppcheck`, and a real 68k build on every push).
 - **Correctness & robustness.** Hardened Memory Manager usage, a guarded 32K TextEdit limit that stops silent save failures, and reclaimed link IDs so long sessions don't exhaust the table.
-- **The new features keep System 6 working.** Upstream ran on System 6 and 7 (its zoom preference lived in the app's own resource fork). The additions here reached for System 7-only traps — `FindFolder` and `FSSpec` for the Preferences folder, `SetDialogDefaultItem` for the link dialog — which crashed at startup on a real Mac SE under 6.0.8, since a 68000 traps rather than no-ops on an unimplemented call. Every one is now gated behind a cached `SysEnvirons` check, and **preferences persist on both**: the Preferences folder on System 7, and the System Folder located via the `BootDrive` low-memory global on System 6 (the way Inside Macintosh prescribes).
+- **One binary for System 6 and 7.** Upstream ran on both, and so does this. Some of the work above reached for System 7-only traps (`FindFolder` and `FSSpec` for the Preferences folder, `SetDialogDefaultItem` for the link dialog), which crash a 68000 rather than no-op, so every one is gated behind a cached `SysEnvirons` check. Preferences go in the Preferences folder on System 7, and in the System Folder located via the `BootDrive` low-memory global on System 6 (the way Inside Macintosh prescribes).
 - **Ported to Apple's MPW/Universal interfaces** — the real Apple headers, not the open-source multiversal ones.
 - **Bootable disk images built on Linux — no Mac.** Volumes are formatted and *blessed* entirely in software: an 800K floppy (raw + DiskCopy 4.2), a 20 MB volume, and a BlueSCSI/PiSCSI `.hda`. A tag-triggered workflow builds and publishes them all.
 - **[floppy-writer](tools/floppy-writer/)** — a tiny companion app that writes a bootable ArtfulType floppy from a bare Mac (e.g. a Mac SE with only a System), so hardware with no other tooling can make its own boot disk.
