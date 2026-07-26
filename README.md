@@ -4,7 +4,7 @@ A distraction-free Markdown editor for classic 68k Macintoshes — System 6 & 7,
 
 ![ArtfulType running in Writer mode](screenshot1.png)
 
-> **A fork of [ActionRetro/ArtfulType](https://github.com/ActionRetro/ArtfulType)** by Action Retro (Sean Malseed). Same app, same spirit — this fork adds strikethrough and nested styles, printing, System 6 support, a host-tested core under CI, and bootable disk images built on Linux with no Mac (see [Under the hood](#under-the-hood)). The *ArtfulType* name, icon, and artwork remain © Sean Malseed and are **not** covered by the code's GPLv3 — see [ASSETS_LICENSE](ASSETS_LICENSE).
+> **A fork of [ActionRetro/ArtfulType](https://github.com/ActionRetro/ArtfulType)** by Action Retro (Sean Malseed). Same app, same spirit — this fork adds rendered strikethrough and highlight, nested styles, block Markdown, printing, a host-tested core under CI, and bootable disk images built on Linux with no Mac (see [Under the hood](#under-the-hood)). Upstream already ran on System 6 and 7; the new features here keep working on both. The *ArtfulType* name, icon, and artwork remain © Sean Malseed and are **not** covered by the code's GPLv3 — see [ASSETS_LICENSE](ASSETS_LICENSE).
 
 Video overview: [Artful Type demo](https://youtu.be/HEheu_r9UGw)
 
@@ -12,7 +12,7 @@ Video overview: [Artful Type demo](https://youtu.be/HEheu_r9UGw)
 
 One document, two views toggled from the View menu — **Writer** (Markdown rendered live as styled text) and **Markdown** (the raw source). Saved files are always plain `.md`, editable anywhere.
 
-- **Live styling** — bold, italic, `code`, headings, links, **strikethrough**, and **`==highlight==`**, as you type or from the Style menu ★
+- **Live styling** — bold, italic, `code`, headings, links, **strikethrough**, and **`==highlight==`**, as you type or from the Style menu. Strikethrough was previously a Style menu item that inserted `~~` without drawing it; strike and highlight are now drawn (⌘T / ⌘H) ★
 - **Block Markdown** — horizontal rules (`---`/`***`/`___`), blockquotes (`> `, nestable), fenced code blocks (```` ``` ````), and lists — bullets (`- `/`* `/`+ ` → •), numbered (`1. `), nested, and task checkboxes (`- [ ]`/`- [x]`) — all rendered live in Writer mode, all round-tripping to clean Markdown ★
 - **Styles nest and combine** — a struck bold word, a bold link, a highlighted phrase, `***bold italic***` — round-tripping losslessly between Writer and Markdown ★
 - **Print** — Page Setup and Print through the classic Printing Manager — the formatted Writer view or the raw Markdown source — on System 6 and System 7, both tested on a real LaserWriter ★
@@ -33,7 +33,7 @@ The ★-marked features above (printing included) are new in this fork; beneath 
 
 - **A pure, testable core.** The Markdown strip / emit / detect / paginate logic lives in `mdcore` — Toolbox-free C, run under a host unit-test harness and gated by **CI** (host tests, `cppcheck`, and a real 68k build on every push).
 - **Correctness & robustness.** Hardened Memory Manager usage, a guarded 32K TextEdit limit that stops silent save failures, and reclaimed link IDs so long sessions don't exhaust the table.
-- **Runs on System 6, not just 7.** System 7-only Toolbox traps are gated behind a runtime version check, so ArtfulType works on original 68000 hardware like the Mac SE — including **preferences persistence**, which locates the System Folder via the `BootDrive` low-memory global on System 6 (the way Inside Macintosh prescribes) rather than the System-7-only `FindFolder`.
+- **The new features keep System 6 working.** Upstream ran on System 6 and 7 (its zoom preference lived in the app's own resource fork). The additions here reached for System 7-only traps — `FindFolder` and `FSSpec` for the Preferences folder, `SetDialogDefaultItem` for the link dialog — which crashed at startup on a real Mac SE under 6.0.8, since a 68000 traps rather than no-ops on an unimplemented call. Every one is now gated behind a cached `SysEnvirons` check, and **preferences persist on both**: the Preferences folder on System 7, and the System Folder located via the `BootDrive` low-memory global on System 6 (the way Inside Macintosh prescribes).
 - **Ported to Apple's MPW/Universal interfaces** — the real Apple headers, not the open-source multiversal ones.
 - **Bootable disk images built on Linux — no Mac.** Volumes are formatted and *blessed* entirely in software: an 800K floppy (raw + DiskCopy 4.2), a 20 MB volume, and a BlueSCSI/PiSCSI `.hda`. A tag-triggered workflow builds and publishes them all.
 - **[floppy-writer](tools/floppy-writer/)** — a tiny companion app that writes a bootable ArtfulType floppy from a bare Mac (e.g. a Mac SE with only a System), so hardware with no other tooling can make its own boot disk.
