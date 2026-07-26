@@ -29,6 +29,11 @@ blessing, deploy scripts) loads when you touch the build/deploy files.
   `ghcr.io/matthewdeaves/retro68` container (the fork image that ships the
   MPW/Universal interfaces — the stock `autc04/retro68` ships multiversal and
   won't compile this source), and cppcheck (gated `--error-exitcode=1`).
+- **Hardware on hand**: a Macintosh SE (68000, System 6.0.8), a Performa 6200
+  (System 7.5.3) and a Performa 6400 (System 7.6.1). The SE covers the System 6 /
+  68000 paths and the floppy writer; the two PowerPC machines exercise the
+  System 7 paths, running the 68k build under the 68k emulator. Send builds over
+  with `LaunchAPPL`. `deploy.sh` targets the emulator images, not hardware.
 - **Warnings are errors in spirit**: the 68k build is warning-clean today; keep it
   so. cppcheck false positives are suppressed *inline with a rationale*
   (see `DoLinkHidden` in `app/markdown.c`), never via a blanket ignore.

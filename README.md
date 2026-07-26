@@ -38,6 +38,16 @@ The ★-marked features above (printing included) are new in this fork; beneath 
 - **Bootable disk images built on Linux — no Mac.** Volumes are formatted and *blessed* entirely in software: an 800K floppy (raw + DiskCopy 4.2), a 20 MB volume, and a BlueSCSI/PiSCSI `.hda`. A tag-triggered workflow builds and publishes them all.
 - **[floppy-writer](tools/floppy-writer/)** — a tiny companion app that writes a bootable ArtfulType floppy from a bare Mac (e.g. a Mac SE with only a System), so hardware with no other tooling can make its own boot disk.
 
+## Tested on
+
+| Machine | System | What ran |
+|---|---|---|
+| Macintosh SE (68000) | 6.0.8 | ArtfulType, and [floppy-writer](tools/floppy-writer/) writing a bootable 800K disk |
+| Performa 6200 (PowerPC 603) | 7.5.3 | ArtfulType, the 68k build under the 68k emulator |
+| Performa 6400 (PowerPC 603e) | 7.6.1 | ArtfulType, the 68k build under the 68k emulator |
+
+Printing was tested on a real LaserWriter from both System 6 and System 7. Emulator testing is Mini vMac (Mac Plus config); the 800K floppy is the only image boot-tested on hardware.
+
 ## Get it
 
 Every disk image on the [**releases page**](https://github.com/matthewdeaves/ArtfulType/releases) boots straight into System 6.0.8 with ArtfulType on it — no separate system install needed.
