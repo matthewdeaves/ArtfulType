@@ -2,7 +2,9 @@
 
 A distraction-free Markdown editor for classic 68k Macintoshes — System 6 & 7, on a compact Mac or over [BlueSCSI](https://bluescsi.com).
 
-![ArtfulType running in Writer mode](screenshot1.png)
+![ArtfulType in Writer mode under Mini vMac, with a struck-through word and a highlighted word](screenshot.png)
+
+![ArtfulType in windowed mode under Mini vMac, with a title bar showing START_HERE.md, a close box, scroll bar and grow box](screenshot-windowed.png)
 
 > **A fork of [ActionRetro/ArtfulType](https://github.com/ActionRetro/ArtfulType)** by Action Retro (Sean Malseed). Same app, same spirit — this fork adds rendered strikethrough and highlight, nested styles, block Markdown, printing, a host-tested core under CI, and bootable disk images built on Linux with no Mac (see [Under the hood](#under-the-hood)). Upstream already ran on System 6 and 7; the new features here keep working on both. The *ArtfulType* name, icon, and artwork remain © Sean Malseed and are **not** covered by the code's GPLv3 — see [ASSETS_LICENSE](ASSETS_LICENSE).
 
@@ -17,7 +19,7 @@ One document, two views toggled from the View menu — **Writer** (Markdown rend
 - **Styles nest and combine** — a struck bold word, a bold link, a highlighted phrase, `***bold italic***` — round-tripping losslessly between Writer and Markdown ★
 - **Print** — Page Setup and Print through the classic Printing Manager — the formatted Writer view or the raw Markdown source — on System 6 and System 7, both tested on a real LaserWriter ★
 - **Links** — type `[text](url)` inline, or select text → Style → Link
-- **Full-screen or windowed** — stay in the distraction-free full-screen page, or switch to a real resizable, draggable window from the View menu ★
+- **Full-screen or windowed** — Mac apps of the period ran in a window with a title bar, close box, scroll bar and grow box rather than full screen, so the View menu offers that (the file name shows in the title bar) as well as the original full-screen page ★
 - **A real Preferences dialog** — set the default window mode, view, body font, and zoom; remembered between launches on **both System 6 and 7** ★
 - **Find & Replace** and **Word Count** — from the Edit menu (⌘F / ⌘G) ★
 - **Clean imports** — opening a file written on a modern machine folds its UTF-8 smart quotes, dashes and line endings to Mac equivalents ★
