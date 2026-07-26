@@ -6,6 +6,12 @@ A distraction-free Markdown editor for classic 68k Macintoshes — System 6 & 7,
 
 ![ArtfulType in windowed mode under Mini vMac, with a title bar showing START_HERE.md, a close box, scroll bar and grow box](screenshot-windowed.png)
 
+*Writer mode on System 6.0.8 under Mini vMac: the full-screen page, then windowed mode.*
+
+![ArtfulType in windowed mode on System 7.6.1 under QEMU, with START_HERE.md in the title bar](screenshot-system7.png)
+
+*The same window on System 7.6.1 under QEMU, run with [QemuMac](https://github.com/matthewdeaves/QemuMac).*
+
 > **A fork of [ActionRetro/ArtfulType](https://github.com/ActionRetro/ArtfulType)** by Action Retro (Sean Malseed). Same app, same spirit, and it runs on System 6 and 7 as it always did. This fork adds rendered strikethrough and highlight, nested styles, block Markdown, printing, windowed mode, a host-tested core under CI, and bootable disk images built on Linux with no Mac (see [Under the hood](#under-the-hood)). The *ArtfulType* name, icon, and artwork remain © Sean Malseed and are **not** covered by the code's GPLv3 — see [ASSETS_LICENSE](ASSETS_LICENSE).
 
 Video overview: [Artful Type demo](https://youtu.be/HEheu_r9UGw)
@@ -48,7 +54,7 @@ The ★-marked features above (printing included) are new in this fork; beneath 
 | Performa 6200 (PowerPC 603) | 7.5.3 | ArtfulType, the 68k build under the 68k emulator |
 | Performa 6400 (PowerPC 603e) | 7.6.1 | ArtfulType, the 68k build under the 68k emulator |
 
-Printing was tested on a real LaserWriter from both System 6 and System 7. Emulator testing is Mini vMac (Mac Plus config); the 800K floppy is the only image boot-tested on hardware.
+Printing was tested on a real LaserWriter from both System 6 and System 7. Emulator testing is Mini vMac (Mac Plus config, System 6) and System 7.6.1 under QEMU via [QemuMac](https://github.com/matthewdeaves/QemuMac); the 800K floppy is the only image boot-tested on hardware.
 
 ## Get it
 
