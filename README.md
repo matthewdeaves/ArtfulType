@@ -87,7 +87,7 @@ Write in **Writer** mode (Markdown hidden, text shown styled); switch to **Markd
 
 ## Building
 
-Built with [Retro68](https://github.com/autc04/Retro68). This fork compiles against **Apple's MPW/Universal interfaces**, so it needs a Retro68 built with those rather than the stock multiversal ones (CI uses a container image that ships them); see [`app/CMakeLists.txt`](app/CMakeLists.txt) and [`CLAUDE.md`](CLAUDE.md). Host tests for the pure core run anywhere with a native C compiler: `make -C tests check`.
+Built with [Retro68](https://github.com/autc04/Retro68). This fork compiles against **Apple's MPW/Universal interfaces**, so it needs a Retro68 built with those rather than the stock multiversal ones (CI uses a container image that ships them); see [`app/CMakeLists.txt`](app/CMakeLists.txt) and [`CLAUDE.md`](CLAUDE.md). Host tests for the pure core run anywhere with a native C compiler: `make -C tests check`. `./check.sh` runs the host tests, `cppcheck` and the 68k build in containers; set `RETRO68_IMAGE` to a Retro68 image that has Apple's interfaces.
 
 **Disk images:** [`build-boot-images.sh`](build-boot-images.sh) builds every bootable image from scratch on Linux — it formats a fresh HFS volume, installs a System Folder from the committed System 6.0.8 base ([`disk-base/`](disk-base/)), and *blesses* it in software ([`tools/bless_hfs.py`](tools/bless_hfs.py) writes the boot blocks and blessed-folder ID that `hformat` alone doesn't). The [release workflow](.github/workflows/release.yml) runs the same script, so tagging `vX.Y.Z` builds and publishes every image. Needs `hfsutils`, [`djjr`](https://diskjockey.onegeekarmy.eu/djjr/), and `python3`.
 
