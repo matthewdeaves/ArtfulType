@@ -35,6 +35,7 @@ on:
 
 permissions:
   contents: write        # required to create the release
+  packages: read         # the Retro68 image is private
 
 env:
   DJJR_URL: https://diskjockey.onegeekarmy.eu/files/djjr/djjr-linux-x86_64.tar.gz
@@ -45,9 +46,13 @@ jobs:
     runs-on: ubuntu-latest
     # Our Retro68 fork's image ships Apple's MPW/Universal interfaces as the
     # toolchain default, which the 382d4cf port requires (the stock
-    # autc04/retro68 ships multiversal and won't compile this source). Public,
-    # so no registry login is needed.
-    container: ghcr.io/matthewdeaves/retro68:latest
+    # autc04/retro68 ships multiversal and won't compile this source). Private,
+    # hence the login.
+    container:
+      image: ghcr.io/matthewdeaves/retro68:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Build ArtfulType.bin
@@ -110,7 +115,11 @@ jobs:
     # Same Retro68 container as build-app: the m68k cross-toolchain only lives
     # here. It runs after build-disks because the writer embeds the freshly
     # built 800K image, so the release's writer is never a build behind the app.
-    container: ghcr.io/matthewdeaves/retro68:latest
+    container:
+      image: ghcr.io/matthewdeaves/retro68:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
