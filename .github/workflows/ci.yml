@@ -22,6 +22,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: read         # the Retro68 image is private
+
 jobs:
   host-tests:
     name: Host unit tests
@@ -66,13 +70,17 @@ jobs:
   build-68k:
     name: 68k application build
     runs-on: ubuntu-latest
-    # Our Retro68 fork's image (public, no login needed). It ships Apple's
+    # Our Retro68 fork's image (private, hence the login). It ships Apple's
     # MPW/Universal interfaces as the toolchain default -- which ArtfulType now
     # builds against (see the 382d4cf port: individual manager headers instead
     # of the multiversal Multiverse.h umbrella, TEGetPoint returning Point, and
     # OLDROUTINENAMES=1). The stock ghcr.io/autc04/retro68 image ships the
     # multiversal interfaces instead and will NOT compile this source.
-    container: ghcr.io/matthewdeaves/retro68:latest
+    container:
+      image: ghcr.io/matthewdeaves/retro68:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Configure
